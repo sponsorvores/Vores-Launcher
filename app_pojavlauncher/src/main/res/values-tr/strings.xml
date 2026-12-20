@@ -151,7 +151,7 @@
     <string name="customctrl_forward_lock">İleri kilidi</string>
     <string name="customctrl_absolute_tracking">Mutlak parmak takibi</string>
     <string name="memory_warning_msg">Şuanki boş bellek (%d) verilecek bellekten (%d) daha az, bu durum çökmelere sebep olabilir. Eğer oyun çökerse verilen belleği değiştirin.</string>
-    <string name="address_memory_warning_msg">Mevcut kullanılabilir adreslenebilir bellek miktarı (%d), ayrılan bellek (%d) miktarından daha az ve bu çökme sorunlarına yol açabilir. Oyun çökerse bellek tahsisini değiştirin.</string>
+    <string name="address_memory_warning_msg">Mevcut kullanılabilir adreslenebilir bellek miktarı (%1$d), ayrılan bellek (%2$d) miktarından daha az ve bu çökme sorunlarına yol açabilir. Oyun çökerse bellek tahsisini değiştirin.</string>
     <string name="mcl_memory_allocation">Bellek ayırma</string>
     <string name="mcl_memory_allocation_subtitle">Minecraft\'a ne kadar bellek verileceğini kontrol eder.</string>
     <string name="multirt_runtime_corrupt">Bozuk Java Runtime</string>

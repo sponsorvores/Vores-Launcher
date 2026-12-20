@@ -153,7 +153,7 @@
     <string name="customctrl_forward_lock">Blokada przodu</string>
     <string name="customctrl_absolute_tracking">Bezwzględne śledzenie palców</string>
     <string name="memory_warning_msg">Bieżąca ilość wolnej pamięci RAM (%d) jest mniejsza od przydzielonej pamięci RAM (%d), co może prowadzić do awarii. Zmień ilość, jeśli gra ulegnie awarii.</string>
-    <string name="address_memory_warning_msg">Bieżąca ilość wolnej pamięci RAM (%d) jest niższa od przydzielonej pamięci, (%d), co może prowadzić do awarii. Zmień przydzielenie, jeśli gra ulegnie awarii.</string>
+    <string name="address_memory_warning_msg">Bieżąca ilość wolnej pamięci RAM (%1$d) jest niższa od przydzielonej pamięci, (%2$d), co może prowadzić do awarii. Zmień przydzielenie, jeśli gra ulegnie awarii.</string>
     <string name="mcl_memory_allocation">Alokacja pamięci</string>
     <string name="mcl_memory_allocation_subtitle">Kontroluje ilość pamięci przydzielonej dla gry Minecraft.</string>
     <string name="multirt_runtime_corrupt">Uszkodzone środowisko uruchomieniowe Java</string>

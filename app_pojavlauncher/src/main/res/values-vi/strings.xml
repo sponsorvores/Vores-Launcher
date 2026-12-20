@@ -151,7 +151,7 @@
     <string name="customctrl_forward_lock">Khóa tiến về trước</string>
     <string name="customctrl_absolute_tracking">Theo dõi vị trí tuyệt đối của ngón</string>
     <string name="memory_warning_msg">Lượng RAM trống hiện tại (%d) thấp hơn hơn lượng RAM đã phân bổ (%d) và có thể gây ra vấn đề. Thay đổi giá trị phân bổ nếu trò chơi thoát đột ngột.</string>
-    <string name="address_memory_warning_msg">Lượng RAM trống khả định hiện tại (%d) thấp hơn hơn lượng RAM đã phân bổ (%d) và có thể gây ra vấn đề. Thay đổi giá trị phân bổ nếu trò chơi thoát đột ngột.</string>
+    <string name="address_memory_warning_msg">Lượng RAM trống khả định hiện tại (%1$d) thấp hơn hơn lượng RAM đã phân bổ (%2$d) và có thể gây ra vấn đề. Thay đổi giá trị phân bổ nếu trò chơi thoát đột ngột.</string>
     <string name="mcl_memory_allocation">Dung lượng phân bổ</string>
     <string name="mcl_memory_allocation_subtitle">Kiểm soát dung lượng bộ nhớ được cấp phát cho Minecraft.</string>
     <string name="multirt_runtime_corrupt">Runtime Java đã bị hỏng</string>

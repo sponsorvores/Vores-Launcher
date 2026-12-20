@@ -153,7 +153,7 @@
     <string name="customctrl_forward_lock">前进锁定</string>
     <string name="customctrl_absolute_tracking">绝对手指跟踪</string>
     <string name="memory_warning_msg">当前空闲内存（%d）低于分配值（%d），存在崩溃风险！若崩溃请调整内存分配。</string>
-    <string name="address_memory_warning_msg">当前可用内存（%d）低于分配值（%d），大概率会导致崩溃！若崩溃请调整内存分配。</string>
+    <string name="address_memory_warning_msg">当前可用内存（%1$d）低于分配值（%2$d），大概率会导致崩溃！若崩溃请调整内存分配。</string>
     <string name="mcl_memory_allocation">内存分配</string>
     <string name="mcl_memory_allocation_subtitle">控制分配给 Minecraft 的内存。</string>
     <string name="multirt_runtime_corrupt">Java 运行环境损坏</string>

@@ -129,7 +129,7 @@
     <string name="customctrl_swipeable">قابل للسحب</string>
     <string name="customctrl_absolute_tracking">تتبع الأصابع بشكل مطلق</string>
     <string name="memory_warning_msg">الكَمَيَّة الحالية من ذاكرة الوصول العشوائي المتاحة للاستخدام (%d) أقل من ذاكرة الوصول العشوائي المحددة (%d)، مما قد يؤدي إلى حدوث أعطال. غير الذاكرة المخصصة إذا توقفت اللعبة.</string>
-    <string name="address_memory_warning_msg">الكَمَيَّة الحالية من ذاكرة الوصول العشوائي المتاحة للاستخدام (%d) أقل من ذاكرة الوصول العشوائي المحددة (%d)، مما قد يؤدي إلى حدوث أعطال. غير الذاكرة المخصصة إذا توقفت اللعبة.</string>
+    <string name="address_memory_warning_msg">الكَمَيَّة الحالية من ذاكرة الوصول العشوائي المتاحة للاستخدام (%1$d) أقل من ذاكرة الوصول العشوائي المحددة (%2$d)، مما قد يؤدي إلى حدوث أعطال. غير الذاكرة المخصصة إذا توقفت اللعبة.</string>
     <string name="mcl_memory_allocation">الذاكرة المخصصة للاستخدام</string>
     <string name="mcl_memory_allocation_subtitle">يتحكم في كَمَيَّة الذاكرة المعطاة لـ Minecraft.</string>
     <string name="multirt_runtime_corrupt">بيئة تشغيل Java تالفة</string>

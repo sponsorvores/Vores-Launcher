@@ -151,7 +151,7 @@
     <string name="customctrl_forward_lock">Kunci ke depan</string>
     <string name="customctrl_absolute_tracking">Pelacakan jari absolut</string>
     <string name="memory_warning_msg">Jumlah RAM kosong saat ini (%d) lebih rendah dari RAM yang dialokasikan (%d), yang dapat menyebabkan crash. Ubah alokasi jika game crash.</string>
-    <string name="address_memory_warning_msg">Jumlah RAM kosong saat ini (%d) lebih rendah dari RAM yang dialokasikan (%d), yang dapat menyebabkan crash. Ubah alokasi jika game crash.</string>
+    <string name="address_memory_warning_msg">Jumlah RAM kosong saat ini (%1$d) lebih rendah dari RAM yang dialokasikan (%2$d), yang dapat menyebabkan crash. Ubah alokasi jika game crash.</string>
     <string name="mcl_memory_allocation">Alokasi Memori</string>
     <string name="mcl_memory_allocation_subtitle">Kontrol seberapa banyak memori yang diberikan untuk Minecraft.</string>
     <string name="multirt_runtime_corrupt">Java Runtime Rusak</string>

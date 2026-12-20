@@ -150,7 +150,7 @@
     <string name="customctrl_forward_lock">Blocco in avanti</string>
     <string name="customctrl_absolute_tracking">Tracciamento assoluto delle dita</string>
     <string name="memory_warning_msg">L\'attuale quantità di RAM libera (%d) è minore di quella allocata (%d), la quale potrebbe portare a crash inaspettati. Modifica la quantità di RAM allocata in caso di crash.</string>
-    <string name="address_memory_warning_msg">L\'attuale quantità di spazio libero indirizzabile nella RAM (%d) è inferiore alla RAM allocata (%d), il che provoca un crash. Modificare l\'allocazione se il gioco si blocca.</string>
+    <string name="address_memory_warning_msg">L\'attuale quantità di spazio libero indirizzabile nella RAM (%1$d) è inferiore alla RAM allocata (%2$d), il che provoca un crash. Modificare l\'allocazione se il gioco si blocca.</string>
     <string name="mcl_memory_allocation">Memoria allocata</string>
     <string name="mcl_memory_allocation_subtitle">Controlla quanta memoria dedicare a Minecraft.</string>
     <string name="multirt_runtime_corrupt">Runtime Java corrotta</string>
@@ -303,8 +303,8 @@ Accedi almeno una volta su https://minecraft.net/ e riprova.</string>
     <string name="dl_tampered_manifest_title">Avviso verifica file</string>
     <string name="dl_tampered_manifest"><![CDATA[Il manifesto della versione del gioco sul server mirror non corrisponde con quello ufficiale di Mojang, ciò significa che potrebbe essere stato manomesso<br/>
 <b>Questo non è sicuro, le tue informazione personale potrebbero essere a rischio se continui</b><br/>
-se vuoi continuare ad usare il server mirror, premi \"Disattiva controlli del manifesto"\ e riavvia il download<br/>
-se vuoi scaricare dalla sorgente ufficiale premi \"Passa al sito ufficiale"\ e riavvia il download<br/>]]></string>
+se vuoi continuare ad usare il server mirror, premi "Disattiva controlli del manifesto" e riavvia il download<br/>
+se vuoi scaricare dalla sorgente ufficiale premi "Passa al sito ufficiale" e riavvia il download<br/>]]></string>
     <string name="dl_turn_off_manifest_checks">Disattiva controlli del manifesto</string>
     <string name="dl_switch_to_official_site">Passa al sito ufficiale</string>
     <string name="preference_download_source_title">Fonte di download del gioco</string>
