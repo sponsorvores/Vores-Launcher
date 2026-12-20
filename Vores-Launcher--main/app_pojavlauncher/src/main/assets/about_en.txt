@@ -1,0 +1,8 @@
+<b>VORES Launcher</b> — Minecraft Java için Android başlatıcısı.<br>
+Sürüm: 1.0.0<br><br>
+<b>Motor ve üçüncü taraf bileşenler</b><br>
+Bu uygulama, ayrı lisanslara tabi açık kaynak oyun başlatma altyapısı ve grafik/Java bileşenleri içerir. İlgili kaynak kodları ve lisans bildirimleri bu kaynak paketinde korunur.<br><br>
+<b>Lisanslar</b><br>
+Ana motor ve bağımlılıkların lisansları için proje kökündeki LICENSE dosyalarını ve app/src/main/assets/licenses klasörünü inceleyin. Her bileşen kendi lisans koşullarına tabidir.<br><br>
+<b>Önemli not</b><br>
+VORES Launcher Minecraft, Mojang veya Microsoft tarafından yayımlanmamış ya da onaylanmamıştır. Minecraft oyun dosyaları kullanıcı tarafından yasal olarak edinilmelidir.<br>

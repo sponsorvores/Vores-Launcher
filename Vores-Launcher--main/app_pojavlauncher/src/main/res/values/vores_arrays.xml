@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_language_entries">
+        <item>@string/app_language_system</item>
+        <item>Türkçe</item>
+        <item>English</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Italiano</item>
+    </string-array>
+    <string-array name="app_language_values" translatable="false">
+        <item>system</item>
+        <item>tr</item>
+        <item>en</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>it</item>
+    </string-array>
+    <string-array name="perf_profile_entries">
+        <item>@string/perf_profile_auto</item>
+        <item>@string/perf_profile_low</item>
+        <item>@string/perf_profile_balanced</item>
+        <item>@string/perf_profile_high</item>
+    </string-array>
+    <string-array name="perf_profile_values" translatable="false">
+        <item>auto</item>
+        <item>low</item>
+        <item>balanced</item>
+        <item>high</item>
+    </string-array>
+</resources>
