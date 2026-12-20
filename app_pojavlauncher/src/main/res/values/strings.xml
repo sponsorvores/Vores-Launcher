@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="about_vores_credit" translatable="false">Amethyst ve PojavLauncher'a dayanır, LGPLv3.</string>
+    <string name="about_vores_credit">VORES Launcher</string>
     <!-- App name part -->
     <string name="app_name" translatable="false">VoresLauncher</string>
 
