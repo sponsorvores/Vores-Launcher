@@ -65,7 +65,7 @@ public class FabriclikeDownloadTask implements Runnable, Tools.DownloaderFeedbac
                     + " instead of Minecraft " + mGameVersion);
         }
         if (!sourceVersionId.isEmpty()) {
-            ensureSourceVersionJson(sourceVersionId);
+            ensureMinecraftVersionJson(sourceVersionId);
         }
         File versionJsonFile = getVersionJsonFile(versionId);
         File versionJsonDir = versionJsonFile.getParentFile();
@@ -83,7 +83,7 @@ public class FabriclikeDownloadTask implements Runnable, Tools.DownloaderFeedbac
         return true;
     }
 
-    private void ensureSourceVersionJson(String versionId) throws IOException {
+    public static void ensureMinecraftVersionJson(String versionId) throws IOException {
         File sourceJsonFile = getVersionJsonFile(versionId);
         if (isValidVersionJson(sourceJsonFile, versionId)) return;
 
@@ -115,7 +115,7 @@ public class FabriclikeDownloadTask implements Runnable, Tools.DownloaderFeedbac
         }
     }
 
-    private JMinecraftVersionList.Version findVersion(String versionId) throws IOException {
+    private static JMinecraftVersionList.Version findVersion(String versionId) throws IOException {
         JMinecraftVersionList versionList =
                 (JMinecraftVersionList) ExtraCore.getValue(ExtraConstants.RELEASE_TABLE);
         JMinecraftVersionList.Version version = findVersion(versionList, versionId);
