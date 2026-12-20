@@ -1,3 +1,8 @@
+cd ~/Vores-Launcher
+git pull --rebase --autostash
+git rm -f --ignore-unmatch .github/workflows/build.yml
+mkdir -p .github/workflows
+cat > .github/workflows/android.yml << 'WORKFLOW_END'
 name: VORES Android APK
 
 on:
@@ -23,16 +28,10 @@ jobs:
             21
 
       - name: Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platforms;android-37
-            build-tools;37.0.0
-            ndk;27.3.13750724
-            cmake;3.22.1
-
-      - name: Accept SDK licenses
-        run: yes | sdkmanager --licenses
+        run: |
+          SDKM=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37" "build-tools;37.0.0" "ndk;27.3.13750724" "cmake;3.22.1"
 
       - name: Write Gradle init script
         run: |
@@ -58,7 +57,9 @@ jobs:
       - name: Build VORES
         run: |
           chmod +x gradlew
-          ./gradlew :app_pojavlauncher:assembleDebug --no-daemon --init-script "$RUNNER_TEMP/pickfirst.gradle" -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64
+          JAVA_PROPS="-Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64"
+          ./gradlew :jre_lwjgl3glfw:build --no-daemon $JAVA_PROPS
+          ./gradlew :app_pojavlauncher:assembleDebug --no-daemon --init-script "$RUNNER_TEMP/pickfirst.gradle" $JAVA_PROPS
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -66,3 +67,7 @@ jobs:
           name: VORES-APK
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+WORKFLOW_END
+git add -A
+git commit -m "workflow duzelt, eski build.yml sil"
+git push
