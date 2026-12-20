@@ -1,5 +1,10 @@
+cd ~/Vores-Launcher
+mkdir -p .github/workflows
+cat > .github/workflows/build.yml << 'EOF'
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,12 +14,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Android lisanslarini kabul et
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew :app_pojavlauncher:assembleDebug
+      - run: ./gradlew :jre_lwjgl3glfw:build --no-daemon
+      - run: ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+EOF
+git add .
+git commit -m "build workflow duzeltme"
+git push
