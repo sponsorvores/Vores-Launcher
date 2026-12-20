@@ -1,30 +1,68 @@
-cd ~/Vores-Launcher
-mkdir -p .github/workflows
-cat > .github/workflows/build.yml << 'EOF'
-name: Build APK
+name: VORES Android APK
+
 on:
-  push:
   workflow_dispatch:
+  push:
+    branches: [main]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Java 8 and 21
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-      - name: Android lisanslarini kabul et
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-      - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew
-      - run: ./gradlew :jre_lwjgl3glfw:build --no-daemon
-      - run: ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
+          java-version: |
+            8
+            21
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
         with:
-          name: app-debug
+          packages: |
+            platforms;android-37
+            build-tools;37.0.0
+            ndk;27.3.13750724
+            cmake;3.22.1
+
+      - name: Accept SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Write Gradle init script
+        run: |
+          cat > "$RUNNER_TEMP/pickfirst.gradle" << 'EOF'
+          allprojects {
+            plugins.withId('com.android.application') {
+              android {
+                packaging {
+                  jniLibs {
+                    pickFirsts.addAll([
+                      '**/libxdl.so',
+                      '**/libc++_shared.so',
+                      '**/libglxshim.so',
+                      '**/libandroidnsbypass.so'
+                    ])
+                  }
+                }
+              }
+            }
+          }
+          EOF
+
+      - name: Build VORES
+        run: |
+          chmod +x gradlew
+          ./gradlew :app_pojavlauncher:assembleDebug --no-daemon --init-script "$RUNNER_TEMP/pickfirst.gradle" -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VORES-APK
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
-EOF
-git add .
-git commit -m "build workflow duzeltme"
-git push
+          if-no-files-found: error
