@@ -38,13 +38,18 @@ public class ZipUtils {
      */
     public static void zipExtract(ZipFile zipFile, String dirName, File destination) throws IOException {
         Enumeration<? extends ZipEntry> zipEntries = zipFile.entries();
+        File destinationRoot = destination.getCanonicalFile();
+        String destinationRootPath = destinationRoot.getPath() + File.separator;
 
         int dirNameLen = dirName.length();
         while(zipEntries.hasMoreElements()) {
             ZipEntry zipEntry = zipEntries.nextElement();
             String entryName = zipEntry.getName();
             if(!entryName.startsWith(dirName) || zipEntry.isDirectory()) continue;
-            File zipDestination = new File(destination, entryName.substring(dirNameLen));
+            File zipDestination = new File(destinationRoot, entryName.substring(dirNameLen)).getCanonicalFile();
+            if (!zipDestination.getPath().startsWith(destinationRootPath)) {
+                throw new IOException("ZIP entry escapes destination directory: " + entryName);
+            }
             FileUtils.ensureParentDirectory(zipDestination);
             try (InputStream inputStream = zipFile.getInputStream(zipEntry);
                  OutputStream outputStream = new FileOutputStream(zipDestination)) {

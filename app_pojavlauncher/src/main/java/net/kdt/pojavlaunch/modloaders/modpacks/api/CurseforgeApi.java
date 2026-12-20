@@ -78,7 +78,8 @@ public class CurseforgeApi implements ModpackApi{
             JsonElement allowModDistribution = dataElement.get("allowModDistribution");
             // Gson automatically casts null to false, which leans to issues
             // So, only check the distribution flag if it is non-null
-            if(!allowModDistribution.isJsonNull() && !allowModDistribution.getAsBoolean()) {
+            if(allowModDistribution != null && !allowModDistribution.isJsonNull()
+                    && !allowModDistribution.getAsBoolean()) {
                 Log.i("CurseforgeApi", "Skipping modpack "+dataElement.get("name").getAsString() + " because curseforge sucks");
                 continue;
             }
@@ -87,7 +88,8 @@ public class CurseforgeApi implements ModpackApi{
                     dataElement.get("id").getAsString(),
                     dataElement.get("name").getAsString(),
                     dataElement.get("summary").getAsString(),
-                    dataElement.getAsJsonObject("logo").get("thumbnailUrl").getAsString());
+                    GsonJsonUtils.getStringSafe(
+                            GsonJsonUtils.getJsonObjectSafe(dataElement, "logo"), "thumbnailUrl"));
             modItemList.add(modItem);
         }
         if(curseforgeSearchResult == null) curseforgeSearchResult = new CurseforgeSearchResult();
@@ -108,6 +110,11 @@ public class CurseforgeApi implements ModpackApi{
             index = getPaginatedDetails(allModDetails, index, item.id);
         }
         if(index == CURSEFORGE_PAGINATION_ERROR) return null;
+        allModDetails.removeIf(modDetail -> {
+            JsonElement downloadUrl = modDetail.get("downloadUrl");
+            return downloadUrl == null || downloadUrl.isJsonNull()
+                    || downloadUrl.getAsString().isEmpty();
+        });
         int length = allModDetails.size();
         String[] versionNames = new String[length];
         String[] versionIds = new String[length];
@@ -119,8 +126,7 @@ public class CurseforgeApi implements ModpackApi{
             JsonObject modDetail = allModDetails.get(i);
             versionNames[i] = modDetail.get("displayName").getAsString();
             versionIds[i] = modDetail.get("id").getAsString();
-            JsonElement downloadUrl = modDetail.get("downloadUrl");
-            versionUrls[i] = downloadUrl.getAsString();
+            versionUrls[i] = modDetail.get("downloadUrl").getAsString();
 
             JsonArray gameVersions = modDetail.getAsJsonArray("gameVersions");
             try {
@@ -164,8 +170,8 @@ public class CurseforgeApi implements ModpackApi{
             item.description = description != null ? description.getAsString() : "";
         }
         if (item.imageUrl == null) {
-            JsonElement imageUrl = data.getAsJsonObject("logo").get("thumbnailUrl");
-            item.imageUrl = imageUrl != null ? imageUrl.getAsString() : null;
+            item.imageUrl = GsonJsonUtils.getStringSafe(
+                    GsonJsonUtils.getJsonObjectSafe(data, "logo"), "thumbnailUrl");
         }
     }
 
@@ -192,7 +198,8 @@ public class CurseforgeApi implements ModpackApi{
 
         for(int i = 0; i < data.size(); i++) {
             JsonObject fileInfo = data.get(i).getAsJsonObject();
-            if(fileInfo.get("isServerPack").getAsBoolean()) continue;
+            JsonElement isServerPack = fileInfo.get("isServerPack");
+            if(isServerPack != null && !isServerPack.isJsonNull() && isServerPack.getAsBoolean()) continue;
             objectList.add(fileInfo);
         }
         if(data.size() < CURSEFORGE_PAGINATION_SIZE) {
@@ -208,7 +215,7 @@ public class CurseforgeApi implements ModpackApi{
                     CurseManifest.class);
             if(!verifyManifest(curseManifest)) {
                 Log.i("CurseforgeApi","manifest verification failed");
-                return null;
+                throw new IOException("Invalid CurseForge modpack manifest");
             }
             ModDownloader modDownloader = new ModDownloader(new File(instanceDestination,"mods"), true);
             int fileCount = curseManifest.files.length;
@@ -228,7 +235,9 @@ public class CurseforgeApi implements ModpackApi{
             String overridesDir = "overrides";
             if(curseManifest.overrides != null) overridesDir = curseManifest.overrides;
             ZipUtils.zipExtract(modpackZipFile, overridesDir, instanceDestination);
-            return createInfo(curseManifest.minecraft);
+            ModLoader modLoader = createInfo(curseManifest.minecraft);
+            if (modLoader == null) throw new IOException("Unsupported CurseForge modpack mod loader");
+            return modLoader;
         }
     }
 
@@ -243,6 +252,7 @@ public class CurseforgeApi implements ModpackApi{
         if(primaryModLoader == null) primaryModLoader = minecraft.modLoaders[0];
         String modLoaderId = primaryModLoader.id;
         int dashIndex = modLoaderId.indexOf('-');
+        if (dashIndex <= 0 || dashIndex == modLoaderId.length() - 1) return null;
         String modLoaderName = modLoaderId.substring(0, dashIndex);
         String modLoaderVersion = modLoaderId.substring(dashIndex+1);
         Log.i("CurseforgeApi", modLoaderId + " " + modLoaderName + " "+modLoaderVersion);
@@ -253,6 +263,9 @@ public class CurseforgeApi implements ModpackApi{
                 break;
             case "fabric":
                 modLoaderTypeInt = ModLoader.MOD_LOADER_FABRIC;
+                break;
+            case "quilt":
+                modLoaderTypeInt = ModLoader.MOD_LOADER_QUILT;
                 break;
             case "neoforge":
                 modLoaderTypeInt = ModLoader.MOD_LOADER_NEOFORGE;
@@ -311,7 +324,14 @@ public class CurseforgeApi implements ModpackApi{
         if(manifest.minecraft == null) return false;
         if(manifest.minecraft.version == null) return false;
         if(manifest.minecraft.modLoaders == null) return false;
-        return manifest.minecraft.modLoaders.length >= 1;
+        if(manifest.minecraft.modLoaders.length < 1 || manifest.files == null) return false;
+        for (CurseManifest.CurseModLoader modLoader : manifest.minecraft.modLoaders) {
+            if (modLoader == null || modLoader.id == null || !modLoader.id.contains("-")) return false;
+        }
+        for (CurseManifest.CurseFile file : manifest.files) {
+            if (file == null || file.projectID <= 0 || file.fileID <= 0) return false;
+        }
+        return true;
     }
 
     static class CurseforgeSearchResult extends SearchResult {

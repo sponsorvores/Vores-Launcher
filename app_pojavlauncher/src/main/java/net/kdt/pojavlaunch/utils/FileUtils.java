@@ -19,9 +19,14 @@ public class FileUtils {
      * @return the file's name
      */
     public static String getFileName(String pathOrUrl) {
-        int lastSlashIndex = pathOrUrl.lastIndexOf('/');
+        int queryIndex = pathOrUrl.indexOf('?');
+        int fragmentIndex = pathOrUrl.indexOf('#');
+        int endIndex = pathOrUrl.length();
+        if (queryIndex >= 0) endIndex = Math.min(endIndex, queryIndex);
+        if (fragmentIndex >= 0) endIndex = Math.min(endIndex, fragmentIndex);
+        int lastSlashIndex = pathOrUrl.lastIndexOf('/', endIndex - 1);
         if(lastSlashIndex == -1) return null;
-        return pathOrUrl.substring(lastSlashIndex);
+        return pathOrUrl.substring(lastSlashIndex + 1);
     }
 
     /**

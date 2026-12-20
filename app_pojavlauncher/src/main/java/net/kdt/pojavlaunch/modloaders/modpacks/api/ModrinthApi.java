@@ -190,9 +190,24 @@ public class ModrinthApi implements ModpackApi{
             ModrinthIndex modrinthIndex = Tools.GLOBAL_GSON.fromJson(
                     Tools.read(ZipUtils.getEntryStream(modpackZipFile, "modrinth.index.json")),
                     ModrinthIndex.class);
+            if (modrinthIndex == null || !"minecraft".equals(modrinthIndex.game)
+                    || modrinthIndex.formatVersion != 1 || modrinthIndex.dependencies == null
+                    || modrinthIndex.files == null) {
+                throw new IOException("Invalid Modrinth modpack index");
+            }
             
             ModDownloader modDownloader = new ModDownloader(instanceDestination);
             for(ModrinthIndex.ModrinthIndexFile indexFile : modrinthIndex.files) {
+                if (indexFile == null || indexFile.env != null
+                        && "unsupported".equalsIgnoreCase(indexFile.env.client)) {
+                    continue;
+                }
+                if (indexFile.hashes == null || indexFile.hashes.sha1 == null
+                        || indexFile.path == null || indexFile.path.isEmpty()
+                        || indexFile.fileSize < 0
+                        || indexFile.downloads == null || indexFile.downloads.length == 0) {
+                    throw new IOException("Invalid file entry in Modrinth modpack index");
+                }
                 modDownloader.submitDownload(indexFile.fileSize, indexFile.path, indexFile.hashes.sha1, indexFile.downloads);
             }
             modDownloader.awaitFinish(new DownloaderProgressWrapper(R.string.modpack_download_downloading_mods, ProgressLayout.INSTALL_MODPACK));

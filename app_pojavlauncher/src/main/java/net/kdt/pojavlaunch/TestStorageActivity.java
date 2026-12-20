@@ -63,11 +63,10 @@ public class TestStorageActivity extends Activity {
         }
         //Initialize constants (implicitly) and preferences after we confirm that we have storage.
         LauncherPreferences.loadPreferences(this);
-        AsyncAssetManager.unpackComponents(this);
-        AsyncAssetManager.unpackSingleFiles(this);
-
-        Intent intent =  new Intent(this, LauncherActivity.class);
-        startActivity(intent);
-        finish();
+        AsyncAssetManager.unpackStartupFiles(this, () -> {
+            Intent intent = new Intent(this, LauncherActivity.class);
+            startActivity(intent);
+            finish();
+        });
     }
 }

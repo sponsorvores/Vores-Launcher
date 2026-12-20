@@ -37,10 +37,11 @@ public class ModDownloader {
         this.mUseFileCount = useFileCount;
     }
 
-    public void submitDownload(int fileSize, String relativePath, @Nullable String downloadHash, String... url) {
+    public void submitDownload(int fileSize, String relativePath, @Nullable String downloadHash, String... url) throws IOException {
+        if (url == null || url.length == 0) throw new IOException("No download URL was provided");
         if(mUseFileCount) mTotalSize += 1;
         else mTotalSize += fileSize;
-        mDownloadPool.execute(new DownloadTask(url, new File(mDestinationDirectory, relativePath), downloadHash));
+        mDownloadPool.execute(new DownloadTask(url, getDestinationFile(relativePath), downloadHash));
     }
 
     public void submitDownload(FileInfoProvider infoProvider) {
@@ -94,13 +95,29 @@ public class ModDownloader {
         public void run() {
             try {
                 FileInfo fileInfo = mFileInfoProvider.getFileInfo();
-                if(fileInfo == null) return;
+                if(fileInfo == null) {
+                    mDownloadSize.incrementAndGet();
+                    return;
+                }
                 new DownloadTask(new String[]{fileInfo.url},
-                        new File(mDestinationDirectory, fileInfo.relativePath), fileInfo.sha1).run();
+                        getDestinationFile(fileInfo.relativePath), fileInfo.sha1).run();
             }catch (IOException e) {
                 downloadFailed(e);
             }
         }
+    }
+
+    private File getDestinationFile(String relativePath) throws IOException {
+        if (relativePath == null || relativePath.isEmpty()) {
+            throw new IOException("Modpack file path is empty");
+        }
+
+        File destinationRoot = mDestinationDirectory.getCanonicalFile();
+        File destination = new File(destinationRoot, relativePath).getCanonicalFile();
+        if (!destination.getPath().startsWith(destinationRoot.getPath() + File.separator)) {
+            throw new IOException("Modpack file path escapes its installation directory: " + relativePath);
+        }
+        return destination;
     }
 
     class DownloadTask implements Runnable, Tools.DownloaderFeedback {

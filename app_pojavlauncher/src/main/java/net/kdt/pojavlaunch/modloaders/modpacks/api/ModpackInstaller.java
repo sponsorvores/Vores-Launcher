@@ -28,9 +28,22 @@ import java.util.zip.ZipFile;
 public class ModpackInstaller {
 
     public static ModLoader installModpack(ModDetail modDetail, int selectedVersion, InstallFunction installFunction) throws IOException {
+        if (modDetail == null || modDetail.versionUrls == null || modDetail.versionNames == null
+                || selectedVersion < 0 || selectedVersion >= modDetail.versionUrls.length
+                || selectedVersion >= modDetail.versionNames.length
+                || modDetail.versionHashes != null && selectedVersion >= modDetail.versionHashes.length) {
+            throw new IOException("Selected modpack version is unavailable");
+        }
         String versionUrl = modDetail.versionUrls[selectedVersion];
-        String versionHash = modDetail.versionHashes[selectedVersion];
-        String modpackName = (modDetail.title.toLowerCase(Locale.ROOT) + " " + modDetail.versionNames[selectedVersion])
+        String versionName = modDetail.versionNames[selectedVersion];
+        if (modDetail.title == null || modDetail.title.isBlank()
+                || versionUrl == null || versionUrl.isBlank()
+                || versionName == null || versionName.isBlank()) {
+            throw new IOException("Selected modpack version has incomplete metadata");
+        }
+
+        String versionHash = modDetail.versionHashes == null ? null : modDetail.versionHashes[selectedVersion];
+        String modpackName = (modDetail.title.toLowerCase(Locale.ROOT) + " " + versionName)
                 .trim().replaceAll("[\\\\/:*?\"<>| \\t\\n]", "_" );
         if (versionHash != null) {
             modpackName += "_" + versionHash;
@@ -95,8 +108,14 @@ public class ModpackInstaller {
                 throw new UnsupportedOperationException("Unknown API source: " + apiSource);
         }
         // Read Manifest JSON
-        JsonObject manifestFile = JsonParser.parseString(Tools.read(ZipUtils.getEntryStream(
-                    new ZipFile(modpackFile), manifestFileName))).getAsJsonObject();
+        JsonObject manifestFile;
+        try (ZipFile zipFile = new ZipFile(modpackFile)) {
+            manifestFile = JsonParser.parseString(
+                    Tools.read(ZipUtils.getEntryStream(zipFile, manifestFileName)))
+                    .getAsJsonObject();
+        } catch (RuntimeException e) {
+            throw new IOException("Unable to read modpack manifest: " + manifestFileName, e);
+        }
 
         // Parse the JSON to prepare for instance creation
         ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 1, R.string.import_modpack_json);
@@ -127,20 +146,20 @@ public class ModpackInstaller {
         // Hash the ZIP File, can't use getSha1 cause progress bar
         MessageDigest algorithm = MessageDigest.getInstance("SHA-1");
         //noinspection IOStreamConstructor It will reccomend you use an API26 function like a dumb
-        DigestInputStream hashingStream = new DigestInputStream(new FileInputStream(modpackFile), algorithm);
         long fileSize = modpackFile.length();
         long readSize = 0;
         byte[] buffer = new byte[262144];
-        while (true) {
-            int n = hashingStream.read(buffer);
-            if (n == -1) break;
-            readSize += n;
-            String readMB = fileSize > 0 ? String.format(Locale.US, "%.2f", readSize / (1024.0 * 1024.0)) : "unknown";
-            String totalMB = fileSize > 0 ? String.format(Locale.US, "%.2f",fileSize / (1024.0 * 1024.0)) : "unknown";
-            int progress = fileSize > 0 ? (int) ((readSize * 100L) / fileSize) : 0;
-            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, progress, R.string.import_modpack_hash, readMB, totalMB);
+        try (DigestInputStream hashingStream = new DigestInputStream(new FileInputStream(modpackFile), algorithm)) {
+            while (true) {
+                int n = hashingStream.read(buffer);
+                if (n == -1) break;
+                readSize += n;
+                String readMB = fileSize > 0 ? String.format(Locale.US, "%.2f", readSize / (1024.0 * 1024.0)) : "unknown";
+                String totalMB = fileSize > 0 ? String.format(Locale.US, "%.2f",fileSize / (1024.0 * 1024.0)) : "unknown";
+                int progress = fileSize > 0 ? (int) ((readSize * 100L) / fileSize) : 0;
+                ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, progress, R.string.import_modpack_hash, readMB, totalMB);
+            }
         }
-        hashingStream.close();
         byte[] digest = algorithm.digest();
         StringBuilder sb = new StringBuilder(digest.length * 2);
         for (byte b : digest) {
